@@ -1,0 +1,40 @@
+# Simple REST API in MayLang
+
+Import the web framework
+
+Create a new web application
+
+# Home route
+When someone visits the home page:
+    Return a JSON response:
+        - message: "Welcome to MayLang API"
+        - version: "1.0"
+        - endpoints: ["/users", "/health"]
+
+# Health check
+When someone gets "/health":
+    Return JSON:
+        - status: "healthy"
+        - timestamp: current time
+
+# List users
+When someone sends GET request to "/users":
+    Create sample users list:
+        - User 1: name "Alice", email "alice@example.com"
+        - User 2: name "Bob", email "bob@example.com"
+    
+    Return the users as JSON
+
+# Get specific user
+When someone sends GET request to "/users/{user_id}":
+    If user_id is 1:
+        Return JSON:
+            - id: 1
+            - name: "Alice"
+            - email: "alice@example.com"
+    Otherwise:
+        Return error 404: "User not found"
+
+# Start the server
+Start the web server on port 8000
+Print "Server running on http://localhost:8000"

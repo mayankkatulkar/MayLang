@@ -1,0 +1,485 @@
+# Full Stack E-Commerce Application in MayLang
+# This shows how to build a complete web application with database, API, and frontend
+
+# ============================================
+# DATABASE MODELS
+# ============================================
+
+Create a database model called User with:
+    - id as an auto-incrementing primary key
+    - email as a unique string that is required
+    - password as a hashed string
+    - name as a string
+    - created_at as an automatic timestamp
+    - updated_at as an automatic timestamp
+    
+    Validation rules:
+        Email must be in valid email format
+        Password must be at least 8 characters
+        Name is required
+
+
+Create a database model called Product with:
+    - id as an auto-incrementing primary key
+    - name as a required string
+    - description as text
+    - price as a decimal with 2 decimal places
+    - stock_quantity as an integer defaulting to 0
+    - category as a string
+    - image_url as a string
+    - created_at as an automatic timestamp
+    
+    Validation rules:
+        Name is required and must be unique
+        Price must be greater than 0
+        Stock quantity cannot be negative
+
+
+Create a database model called Order with:
+    - id as an auto-incrementing primary key
+    - user_id as a foreign key to User
+    - total_amount as a decimal with 2 decimal places
+    - status as a string defaulting to "pending"
+    - created_at as an automatic timestamp
+    
+    Relationships:
+        Belongs to one User
+        Has many OrderItems
+
+
+Create a database model called OrderItem with:
+    - id as an auto-incrementing primary key
+    - order_id as a foreign key to Order
+    - product_id as a foreign key to Product
+    - quantity as an integer
+    - price as a decimal with 2 decimal places
+    
+    Relationships:
+        Belongs to one Order
+        Belongs to one Product
+
+
+# ============================================
+# API ENDPOINTS
+# ============================================
+
+# User Authentication
+Create an API endpoint at POST /api/auth/register that:
+    Takes email, password, and name from the request body
+    
+    Check if user with this email already exists:
+        If exists:
+            Return error "Email already registered" with status 400
+    
+    Hash the password using bcrypt
+    Create a new User with the provided data
+    Save to database
+    
+    Generate a JWT token for the user
+    Return success with the token and user data
+
+
+Create an API endpoint at POST /api/auth/login that:
+    Takes email and password from the request body
+    
+    Find user by email:
+        If not found:
+            Return error "Invalid credentials" with status 401
+    
+    Verify the password against the hashed password:
+        If password doesn't match:
+            Return error "Invalid credentials" with status 401
+    
+    Generate a JWT token
+    Return success with token and user data
+
+
+# Product Management
+Create an API endpoint at GET /api/products that:
+    Extract query parameters for filtering:
+        - category (optional)
+        - min_price (optional)
+        - max_price (optional)
+        - search (optional)
+    
+    Build a database query for Products:
+        If category is provided:
+            Filter by category
+        If min_price is provided:
+            Filter where price is greater than or equal to min_price
+        If max_price is provided:
+            Filter where price is less than or equal to max_price
+        If search is provided:
+            Filter where name or description contains search term
+    
+    Execute the query and fetch all matching products
+    Return the products as JSON with status 200
+
+
+Create an API endpoint at GET /api/products/:id that:
+    Extract the product id from the URL
+    
+    Find product by id:
+        If not found:
+            Return error "Product not found" with status 404
+    
+    Return the product data with status 200
+
+
+Create an API endpoint at POST /api/products that:
+    Require admin authentication
+    Take product data from request body (name, description, price, stock_quantity, category, image_url)
+    
+    Validate all fields:
+        If any validation fails:
+            Return error with validation messages and status 400
+    
+    Create a new Product with the data
+    Save to database
+    Return the created product with status 201
+
+
+Create an API endpoint at PUT /api/products/:id that:
+    Require admin authentication
+    Extract product id from URL
+    Take updated data from request body
+    
+    Find product by id:
+        If not found:
+            Return error "Product not found" with status 404
+    
+    Update the product with new data
+    Save to database
+    Return the updated product with status 200
+
+
+Create an API endpoint at DELETE /api/products/:id that:
+    Require admin authentication
+    Extract product id from URL
+    
+    Find product by id:
+        If not found:
+            Return error "Product not found" with status 404
+    
+    Delete the product from database
+    Return success message with status 200
+
+
+# Shopping Cart & Orders
+Create an API endpoint at POST /api/orders that:
+    Require user authentication
+    Take cart items from request body (list of {product_id, quantity})
+    
+    Set total to 0
+    Create an empty list for order items
+    
+    For each item in cart:
+        Find the product by product_id:
+            If not found:
+                Return error "Product not found" with status 404
+            
+            If product stock is less than requested quantity:
+                Return error "Insufficient stock" with status 400
+        
+        Calculate item total as product price times quantity
+        Add item total to running total
+        
+        Add item to order items list
+    
+    Create new Order with:
+        - user_id from authenticated user
+        - total_amount as calculated total
+        - status as "pending"
+    Save the order
+    
+    For each item in order items:
+        Create new OrderItem with order_id, product_id, quantity, and price
+        Save to database
+        
+        Update product stock by subtracting quantity
+        Save updated product
+    
+    Return the created order with all items and status 201
+
+
+Create an API endpoint at GET /api/orders that:
+    Require user authentication
+    Get user id from authenticated user
+    
+    Find all orders for this user:
+        Include related order items
+        Include product details for each item
+        Order by created_at descending
+    
+    Return the orders list with status 200
+
+
+Create an API endpoint at GET /api/orders/:id that:
+    Require user authentication
+    Extract order id from URL
+    Get user id from authenticated user
+    
+    Find order by id:
+        If not found:
+            Return error "Order not found" with status 404
+        
+        If order user_id doesn't match authenticated user:
+            Return error "Unauthorized" with status 403
+    
+    Include related order items and products
+    Return the order with status 200
+
+
+# ============================================
+# FRONTEND PAGES
+# ============================================
+
+Create a page at / (Home) that:
+    Shows a hero section with:
+        - Site title "MayLang Store"
+        - Subtitle "Shop smart, ship fast"
+        - Call-to-action button "Browse Products"
+    
+    Displays featured products section:
+        Fetch products from /api/products with limit 8
+        Show each product in a card with:
+            - Product image
+            - Product name
+            - Price
+            - "Add to Cart" button
+    
+    Has a navigation bar with:
+        - Logo
+        - Search bar
+        - Cart icon with item count
+        - Login/Register buttons (or user menu if logged in)
+
+
+Create a page at /products (Product Listing) that:
+    Shows a sidebar with filters:
+        - Category checkboxes
+        - Price range slider
+        - Search input
+    
+    Displays products grid:
+        Fetch products from /api/products with current filters
+        Show 20 products per page
+        Include pagination controls
+    
+    For each product card:
+        Show product image, name, price, rating
+        Add "Quick View" and "Add to Cart" buttons
+    
+    When filters change:
+        Update the URL query parameters
+        Fetch new products with updated filters
+        Update the display
+
+
+Create a page at /products/:id (Product Detail) that:
+    Extract product id from URL
+    Fetch product from /api/products/:id
+    
+    Display:
+        - Large product image gallery
+        - Product name and description
+        - Price and stock availability
+        - Quantity selector
+        - "Add to Cart" button
+        - Customer reviews section
+        - Related products
+    
+    When "Add to Cart" is clicked:
+        Get selected quantity
+        Add to cart state
+        Update cart count
+        Show success notification
+
+
+Create a page at /cart (Shopping Cart) that:
+    Get cart items from state
+    
+    For each item display:
+        - Product image and name
+        - Price per unit
+        - Quantity selector
+        - Subtotal
+        - Remove button
+    
+    Show cart summary:
+        - Subtotal
+        - Shipping cost
+        - Tax
+        - Total amount
+    
+    Include "Proceed to Checkout" button
+    
+    When quantity changes:
+        Update cart state
+        Recalculate totals
+    
+    When remove is clicked:
+        Remove item from cart
+        Update totals
+
+
+Create a page at /checkout (Checkout) that:
+    Require user to be logged in
+    
+    Show checkout form with sections:
+        1. Shipping information:
+            - Full name
+            - Address
+            - City, State, ZIP
+            - Phone number
+        
+        2. Payment information:
+            - Card number
+            - Expiration date
+            - CVV
+            - Billing address checkbox
+        
+        3. Order summary:
+            - List of items
+            - Totals
+    
+    When form is submitted:
+        Validate all fields
+        If valid:
+            Create order by posting to /api/orders
+            If successful:
+                Clear cart
+                Redirect to order confirmation page
+            If failed:
+                Show error message
+
+
+Create a page at /orders (Order History) that:
+    Require user to be logged in
+    Fetch user's orders from /api/orders
+    
+    Display orders list:
+        For each order show:
+            - Order number
+            - Date
+            - Total amount
+            - Status badge
+            - "View Details" button
+    
+    Sort by most recent first
+    Include search and filter options
+
+
+Create a page at /login (Login Page) that:
+    Show login form with:
+        - Email input
+        - Password input
+        - "Remember me" checkbox
+        - "Forgot password?" link
+        - Login button
+        - "Don't have an account? Register" link
+    
+    When form is submitted:
+        Post to /api/auth/login
+        If successful:
+            Store token in localStorage
+            Update user state
+            Redirect to home or previous page
+        If failed:
+            Show error message
+
+
+Create a page at /register (Registration Page) that:
+    Show registration form with:
+        - Name input
+        - Email input
+        - Password input
+        - Confirm password input
+        - Terms and conditions checkbox
+        - Register button
+    
+    When form is submitted:
+        Validate all fields
+        Check passwords match
+        Post to /api/auth/register
+        If successful:
+            Store token
+            Redirect to home
+        If failed:
+            Show error messages
+
+
+# ============================================
+# BUSINESS LOGIC
+# ============================================
+
+Create a function called calculate_shipping that:
+    Takes total_amount and shipping_address
+    
+    If total_amount is greater than 100:
+        Return 0 (free shipping)
+    
+    If shipping_address state is in ["CA", "NY", "TX"]:
+        Return 5.99
+    
+    Otherwise:
+        Return 9.99
+
+
+Create a function called calculate_tax that:
+    Takes subtotal and state
+    
+    Create a dictionary of state tax rates:
+        "CA": 0.0725
+        "NY": 0.04
+        "TX": 0.0625
+        Default: 0.05
+    
+    Get tax rate for state (or default)
+    Return subtotal multiplied by tax rate
+
+
+Create a function called validate_stock that:
+    Takes product_id and requested_quantity
+    
+    Find product by id
+    
+    If product stock is less than requested_quantity:
+        Return error with message "Only X items available"
+    
+    Return success
+
+
+Create a function called send_order_confirmation_email that:
+    Takes order and user
+    
+    Create email content with:
+        - Order number
+        - Order items
+        - Total amount
+        - Estimated delivery date
+        - Tracking link
+    
+    Send email to user.email
+    Log email sent
+
+
+# ============================================
+# APPLICATION STARTUP
+# ============================================
+
+When the application starts:
+    Initialize the database connection
+    Create all tables if they don't exist
+    Set up middleware for:
+        - CORS
+        - JSON parsing
+        - Authentication
+        - Error handling
+    
+    Start the API server on port 8000
+    Start the frontend development server on port 3000
+    
+    Print "MayLang E-Commerce running!"
+    Print "API: http://localhost:8000"
+    Print "Frontend: http://localhost:3000"

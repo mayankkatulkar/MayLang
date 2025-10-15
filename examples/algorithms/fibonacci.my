@@ -1,0 +1,21 @@
+# Fibonacci sequence in MayLang
+
+When calculating fibonacci number at position n:
+    If n is 0 or 1:
+        Return n
+    
+    Get fibonacci at position n minus 1
+    Store that as prev1
+    
+    Get fibonacci at position n minus 2  
+    Store that as prev2
+    
+    Add prev1 and prev2
+    Return the sum
+
+When starting the program:
+    Print "Fibonacci sequence:"
+    
+    For numbers from 0 to 10:
+        Calculate fibonacci number at that position
+        Print "F({number}) = {result}"

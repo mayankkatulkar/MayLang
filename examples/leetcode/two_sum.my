@@ -1,0 +1,26 @@
+# Two Sum - LeetCode #1
+
+When finding two numbers that sum to target in array:
+    Create an empty map to remember numbers we've seen
+    
+    For each number at index in array:
+        Calculate what we need: target minus current number
+        
+        Check if we've seen that number before in the map
+        If yes:
+            Get its index from the map
+            Return both indices: [previous index, current index]
+        
+        Store current number and its index in the map
+        Continue to next number
+    
+    # If we get here, no solution exists
+    Return an empty list
+
+When testing the solution:
+    The numbers are [2, 7, 11, 15]
+    The target is 9
+    
+    Find two numbers that sum to target in numbers
+    Print "Indices: {result}"
+    Print "Numbers: {numbers[result[0]]}, {numbers[result[1]]}"

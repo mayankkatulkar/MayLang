@@ -1,0 +1,118 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "MayLang",
+  "scopeName": "source.maylang",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#variables"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.maylang",
+          "match": "#.*$"
+        },
+        {
+          "name": "comment.line.double-slash.maylang",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.maylang",
+          "match": "\\b(create|make|define|function|called|named|that|takes|take|returns|return|if|when|otherwise|else|for|each|in|while|print|set|to|as|endpoint|at|GET|POST|PUT|DELETE|PATCH|model|with|database|API)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.maylang"
+            }
+          }
+        },
+        {
+          "name": "keyword.operator.maylang",
+          "match": "\\b(and|or|not|is|equals|greater than|less than|add|subtract|multiply|divide)\\b"
+        },
+        {
+          "name": "storage.type.maylang",
+          "match": "\\b(string|number|integer|float|boolean|list|dictionary|array)\\b"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.maylang",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.maylang",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.maylang",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.maylang",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.maylang",
+          "match": "\\b[0-9]+(\\.[0-9]+)?\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "entity.name.function.maylang",
+          "match": "(?<=function\\s+(called|named)\\s+)\\w+"
+        },
+        {
+          "name": "entity.name.function.maylang",
+          "match": "(?<=create\\s+a\\s+function\\s+)\\w+"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.other.maylang",
+          "match": "(?<=(set|let)\\s+)\\w+"
+        },
+        {
+          "name": "variable.parameter.maylang",
+          "match": "(?<=takes\\s+(a|an)?\\s*)\\w+"
+        }
+      ]
+    }
+  }
+}

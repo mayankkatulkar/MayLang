@@ -1,0 +1,127 @@
+{
+  "Function Definition": {
+    "prefix": "func",
+    "body": [
+      "Create a function called ${1:function_name} that:",
+      "    Takes ${2:parameters}",
+      "    ${3:// function body}",
+      "    Returns ${4:result}"
+    ],
+    "description": "Create a MayLang function"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": [
+      "For each ${1:item} in ${2:collection}:",
+      "    ${3:// loop body}"
+    ],
+    "description": "For loop"
+  },
+  "While Loop": {
+    "prefix": "while",
+    "body": [
+      "While ${1:condition}:",
+      "    ${2:// loop body}"
+    ],
+    "description": "While loop"
+  },
+  "If Statement": {
+    "prefix": "if",
+    "body": [
+      "If ${1:condition}:",
+      "    ${2:// then body}",
+      "Otherwise:",
+      "    ${3:// else body}"
+    ],
+    "description": "If-else statement"
+  },
+  "API Endpoint": {
+    "prefix": "endpoint",
+    "body": [
+      "Create an API endpoint at ${1:GET} ${2:/api/resource} that:",
+      "    ${3:// endpoint logic}",
+      "    Return ${4:response}"
+    ],
+    "description": "API endpoint definition"
+  },
+  "Database Model": {
+    "prefix": "model",
+    "body": [
+      "Create a database model called ${1:ModelName} with:",
+      "    - id as an auto-incrementing primary key",
+      "    - ${2:field_name} as a ${3:string}",
+      "    - created_at as an automatic timestamp"
+    ],
+    "description": "Database model"
+  },
+  "Variable Declaration": {
+    "prefix": "var",
+    "body": [
+      "Set ${1:variable_name} to ${2:value}"
+    ],
+    "description": "Variable declaration"
+  },
+  "Print Statement": {
+    "prefix": "print",
+    "body": [
+      "Print ${1:message}"
+    ],
+    "description": "Print statement"
+  },
+  "LeetCode Function": {
+    "prefix": "leetcode",
+    "body": [
+      "# ${1:Problem Name}",
+      "",
+      "Create a function called ${2:solution} that:",
+      "    Takes ${3:parameters}",
+      "    ",
+      "    ${4:// your solution}",
+      "    ",
+      "    Return ${5:result}"
+    ],
+    "description": "LeetCode problem template"
+  },
+  "REST API": {
+    "prefix": "api",
+    "body": [
+      "# ${1:API Name}",
+      "",
+      "Create an API endpoint at GET ${2:/api/items} that:",
+      "    Fetch all ${3:items} from the database",
+      "    Return them as JSON",
+      "",
+      "Create an API endpoint at POST ${2:/api/items} that:",
+      "    Take ${3:item} data from the request",
+      "    Validate the data",
+      "    Save to database",
+      "    Return created ${3:item}"
+    ],
+    "description": "REST API template"
+  },
+  "Full Stack App": {
+    "prefix": "fullstack",
+    "body": [
+      "# ${1:App Name}",
+      "",
+      "# Database Models",
+      "Create a ${2:User} model with:",
+      "    - id as an auto-incrementing primary key",
+      "    - email as a unique required string",
+      "    - name as a required string",
+      "    - created_at as an automatic timestamp",
+      "",
+      "# API Endpoints",
+      "Create an API endpoint at GET /api/${3:users} that:",
+      "    Fetch all ${3:users}",
+      "    Return as JSON",
+      "",
+      "# Frontend",
+      "Create a page at /${4:home} that:",
+      "    Shows ${5:content}",
+      "",
+      "Start the application on port ${6:8000}"
+    ],
+    "description": "Full stack application template"
+  }
+}
